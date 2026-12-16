@@ -1,0 +1,200 @@
+#ivoz-voice-widget-root {
+	--ivoz-accent: #4f46e5;
+	position: fixed;
+	z-index: 2147483000;
+	bottom: 20px;
+}
+#ivoz-voice-widget-root.ivoz-pos-right { right: 20px; }
+#ivoz-voice-widget-root.ivoz-pos-left  { left: 20px; }
+
+#ivoz-voice-widget-root .ivoz-launcher {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 18px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--ivoz-accent);
+	color: #fff;
+	font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	cursor: pointer;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+}
+#ivoz-voice-widget-root .ivoz-launcher::before {
+	content: "";
+	width: 10px; height: 10px;
+	border-radius: 50%;
+	background: #fff;
+}
+#ivoz-voice-widget-root .ivoz-launcher:hover { filter: brightness(1.05); }
+
+#ivoz-voice-widget-root .ivoz-panel {
+	width: 340px;
+	max-width: calc(100vw - 40px);
+	background: #fff;
+	color: #1e1e1e;
+	border-radius: 14px;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+	overflow: hidden;
+	font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#ivoz-voice-widget-root .ivoz-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 14px;
+	background: var(--ivoz-accent);
+	color: #fff;
+}
+#ivoz-voice-widget-root .ivoz-title { font-weight: 600; }
+#ivoz-voice-widget-root .ivoz-x {
+	background: transparent;
+	border: 0;
+	color: #fff;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+#ivoz-voice-widget-root .ivoz-branding {
+	display: block;
+	padding: 5px 14px;
+	font-size: 11px;
+	color: #8a8a93;
+	text-decoration: none;
+	background: #f7f7f9;
+	border-bottom: 1px solid #ececf0;
+}
+#ivoz-voice-widget-root .ivoz-branding:hover { color: var(--ivoz-accent); }
+
+#ivoz-voice-widget-root .ivoz-body {
+	padding: 14px;
+	max-height: min( 70vh, 560px );
+	overflow-y: auto;
+}
+#ivoz-voice-widget-root .ivoz-consent { color: #555; font-size: 13px; }
+#ivoz-voice-widget-root .ivoz-hint { color: #777; font-size: 12px; }
+#ivoz-voice-widget-root .ivoz-status {
+	font-weight: 600;
+	margin-bottom: 8px;
+	min-height: 20px;
+}
+#ivoz-voice-widget-root .ivoz-err { color: #b32d2e; }
+
+#ivoz-voice-widget-root .ivoz-transcript {
+	max-height: 220px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+#ivoz-voice-widget-root .ivoz-line {
+	padding: 7px 10px;
+	border-radius: 10px;
+	max-width: 85%;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+#ivoz-voice-widget-root .ivoz-user {
+	align-self: flex-end;
+	background: var(--ivoz-accent);
+	color: #fff;
+}
+#ivoz-voice-widget-root .ivoz-bot {
+	align-self: flex-start;
+	background: #f0f0f2;
+	color: #1e1e1e;
+}
+
+#ivoz-voice-widget-root .ivoz-actions,
+#ivoz-voice-widget-root .ivoz-body > .ivoz-btn { margin-top: 10px; }
+#ivoz-voice-widget-root .ivoz-actions { display: flex; gap: 8px; }
+
+/* self-serve: agent picker */
+#ivoz-voice-widget-root .ivoz-agent-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 10px 0;
+}
+#ivoz-voice-widget-root .ivoz-agent-list .ivoz-btn { text-align: left; }
+
+/* voice / chat choice */
+#ivoz-voice-widget-root .ivoz-mode-choices {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin-top: 10px;
+}
+#ivoz-voice-widget-root .ivoz-mode-choices .ivoz-choice {
+	padding: 16px 10px;
+	text-align: center;
+	line-height: 1.3;
+}
+
+/* chat mode: typed composer + roomier transcript */
+#ivoz-voice-widget-root .ivoz-chatmode .ivoz-transcript { max-height: 300px; }
+#ivoz-voice-widget-root .ivoz-chat-compose {
+	display: flex;
+	gap: 6px;
+	margin-top: 8px;
+}
+#ivoz-voice-widget-root .ivoz-chat-input {
+	flex: 1;
+	min-width: 0;
+	padding: 9px 10px;
+	border: 1px solid #d0d0d5;
+	border-radius: 8px;
+	font: inherit;
+	background: #fff;
+	color: #1e1e1e;
+}
+#ivoz-voice-widget-root .ivoz-chat-input:disabled { opacity: .6; }
+
+#ivoz-voice-widget-root .ivoz-link {
+	border: 0;
+	background: transparent;
+	padding: 6px 2px;
+	color: var(--ivoz-accent);
+	box-shadow: none;
+}
+
+#ivoz-voice-widget-root .ivoz-btn {
+	display: inline-block;
+	padding: 9px 14px;
+	border: 1px solid #d0d0d5;
+	border-radius: 8px;
+	background: #fff;
+	color: #1e1e1e;
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+#ivoz-voice-widget-root .ivoz-primary {
+	background: var(--ivoz-accent);
+	border-color: var(--ivoz-accent);
+	color: #fff;
+}
+#ivoz-voice-widget-root .ivoz-danger {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+@media (prefers-color-scheme: dark) {
+	#ivoz-voice-widget-root .ivoz-panel { background: #1f1f22; color: #ececec; }
+	#ivoz-voice-widget-root .ivoz-bot { background: #34343a; color: #ececec; }
+	#ivoz-voice-widget-root .ivoz-btn { background: #2a2a2e; color: #ececec; border-color: #45454b; }
+	#ivoz-voice-widget-root .ivoz-consent,
+	#ivoz-voice-widget-root .ivoz-hint { color: #b5b5bd; }
+	#ivoz-voice-widget-root .ivoz-branding { background: #2a2a2e; border-bottom-color: #3a3a40; color: #8a8a93; }
+	#ivoz-voice-widget-root .ivoz-link { background: transparent; }
+	#ivoz-voice-widget-root .ivoz-chat-input {
+		background: #2a2a2e;
+		color: #ececec;
+		border-color: #45454b;
+	}
+}

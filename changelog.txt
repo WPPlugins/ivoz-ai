@@ -1,0 +1,128 @@
+=== iVoz AI — Full Changelog ===
+
+Complete release history. readme.txt carries a condensed summary.
+
+= 1.0.6 =
+* Security: every admin form and AJAX handler now reads each request field
+  individually and sanitizes it as it is read (no more whole-$_POST copies).
+  Razorpay order/payment ids and signature are validated against their format
+  and rejected if empty or malformed.
+* Rate limiter: the widget's per-IP session limit now counts and checks in one
+  atomic database step, so parallel requests can no longer slip past it. Old
+  counter rows are swept automatically and removed on uninstall.
+* Uploaded knowledge-base PDFs are accepted only if they are genuine PHP uploads.
+* readme: Contributors is now the plugin owner's WordPress.org account, ivozai.
+
+= 1.0.5 =
+* Billing tab: autopay is now shown clearly. The status box has an "Autopay
+  subscription" badge with the renewal cycle and next charge, or "Autopay off" /
+  "Autopay cancelled" with the end date. Each plan card states the autopay charge
+  ("$49 charged to your card every month"), the button reads "Subscribe to X
+  (autopay)", and a line under the Monthly/Annual toggle explains how renewals,
+  upgrades and downgrades work.
+
+= 1.0.4 =
+* Billing tab: card autopay. Choosing a plan now sets up a monthly or annual card
+  autopay instead of a one-time payment. Upgrades start right away: you pay the new
+  price minus a credit for the unused time on your current plan, and a new period
+  starts that day. Downgrades and switching annual to monthly take effect when the
+  current period ends. "Cancel autopay" keeps the plan until the period ends. The
+  status box shows the next charge and any pending change.
+
+= 1.0.3 =
+* Create Agent tab: new "Remove saved agent" button in Choose agent, and per-row
+  "Use for widget" / "Remove from widget" buttons in Your agents. Removing only clears
+  this site's widget agent (new AJAX action ivoz_onboard_unselect); the agent itself is
+  kept and can be chosen again.
+
+= 1.0.2 =
+* Per-site plans and agents. Every API call now identifies this site to iVoz
+  (X-Ivoz-Source: wordpress, X-Ivoz-Install: the site's origin), so:
+  - a plan bought on the Billing tab covers this site only, not the iVoz dashboard or
+    other sites/stores on the same account;
+  - agents created with the Create Agent wizard belong to this site, are billed against
+    this site's plan, and can only be allowed on this site's own address;
+  - the Create Agent "Your agents" list and the widget's agent picker only show agents
+    created from this site — agents made in the iVoz dashboard or the Shopify app are
+    hidden here (also filtered in the plugin itself, on top of the server-side filter).
+* Requires the matching iVoz backend (install scoping); older backends simply ignore the
+  new headers.
+
+= 1.0.0 =
+Initial release.
+
+* Connect tab: link a WordPress site to an iVoz account by email/password (or create a
+  new account directly from this tab). Authentication happens server-side; the account
+  password is stored in the WordPress database but is never sent to the browser. The
+  access token is refreshed automatically and is bound to the API host it was issued
+  for, so a failed account/host switch can't leave a stale token in use.
+
+* Create Agent wizard: builds and publishes a voice/chat AI agent without leaving
+  WordPress —
+  - Template-based starting point, business details (name, phone, email, industry,
+    short description).
+  - Knowledge base assembled from selected WordPress Pages, typed FAQs and an uploaded PDF
+    (written with a small built-in PDF writer, or the real FPDF library if vendored). No
+    external-URL scraping — only this site's own published pages are read.
+  - Structured instruction fields (starting intro, role/persona, greeting, closing,
+    pronunciation words, other instructions) composed into the agent's system prompt;
+    the greeting is also saved as the agent's literal opening line.
+  - "Qualify the visitor", "Book an appointment" and "Transfer to a live agent"
+    objective checkboxes that add the matching instructions and tool-use rules to the
+    agent (the underlying tools are already registered server-side for every agent).
+  - Required contact fields (name/phone/email/address) can each be marked "required",
+    which is written into the knowledge base as a must-collect instruction.
+  - Voice step: language, accent (US/UK/AU/Indian) and tone (Friendly/Calm/Professional)
+    selection, with a live "Play" preview synthesized server-side so the preview matches
+    production.
+  - Build progress is resumable: retrying after a partial failure continues the same
+    agent instead of creating a duplicate, and a build is never published to the site
+    until this site's domain is confirmed registered with it — a failed registration
+    leaves the previously-published agent live instead of silently breaking the widget.
+
+* "Your agents" list: every agent on the account, with "Talk" to preview it in the
+  embedded widget and "Use for widget" to publish it to this site (also gated on
+  confirmed domain registration).
+
+* Widget tab:
+  - Button text, position, and which pages show the "Talk to AI" launcher.
+  - Interaction mode: Voice, Chat (typed, no microphone), or let the visitor choose.
+  - Consent/disclosure text shown before every session starts — recording a visitor's
+    voice or chat is subject to consent/wiretapping requirements in many jurisdictions
+    (see readme.txt's Privacy Policy link for details); the widget always shows this
+    notice first.
+  - "Other websites" field to allow additional domains (WordPress or not) to use the
+    same agent; an "All connected websites" table lists every domain in use across every
+    agent on the account, grouped by unique domain, with a one-click "Remove website"
+    that detaches a domain from every agent at once.
+  - Optional "Powered by iVoz" badge under the widget — off by default on every plan, a
+    genuine site-owner opt-in rather than a plan-gated feature.
+
+* Public widget (front end): the visitor clicks "Talk to AI", picks one of the account's
+  active agents, and talks or types. Voice capture uses an AudioWorklet (mic -> 16kHz
+  Int16 frames) with echo cancellation, noise suppression, auto gain control and (where
+  the browser supports it) voice isolation to suppress background speakers; playback is
+  LINEAR16 with barge-in support. The widget shows the site's configured fallback call
+  to action if the microphone is blocked or the voice service is unreachable, and stops
+  the microphone immediately when a session ends. The widget does not render on a site
+  whose domain was never actually accepted into the agent's allowed list.
+
+* Billing tab: Free/Starter/Growth/Pro plan catalog with a Monthly/Annual price toggle,
+  usage bars for Browser Voice AI minutes and text-chat conversations (with an
+  exhausted-usage warning and an early-renew option), and a plan-comparison grid.
+  Upgrading is a one-time Razorpay Checkout payment per billing period — card details are
+  entered directly into Razorpay's own interface and never reach this site or iVoz; the
+  payment is verified server-side before the plan activates.
+
+* Security and privacy:
+  - Every session token is short-lived (minutes) and scoped to one agent and one
+    origin/domain.
+  - All admin AJAX actions are nonce-protected.
+  - The knowledge base only ever reads this site's own published WordPress pages — no
+    external-URL fetching, so there's no SSRF surface to guard.
+  - Password-protected WordPress pages are excluded from the knowledge base.
+  - Per-account caches (agent list, billing plan) are scoped to the connected account and
+    cleared on connect/register/disconnect, so switching accounts can't serve stale data
+    from the previous one.
+  - Rate limiting is applied before any write and counts every attempt, not just
+    successful ones.
